@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+<style>
+*{box-sizing:border-box;}
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    text-align:center;
+}
+
+/* Floating hearts and roses */
+.floating{
+    position:absolute;
+    bottom:-30px;
+    animation:floatUp linear infinite;
+    opacity:0.8;
+    font-size:22px;
+}
+@keyframes floatUp{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+
+/* Floating GIFs outside card */
+.gif-floating{
+    position:absolute;
+    width:120px;
+    animation:floatGif 3s ease-in-out infinite alternate;
+}
+@keyframes floatGif{
+    from{transform:translateY(0);}
+    to{transform:translateY(-10px);}
+}
+
+/* Card */
+.container{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    width:100%;
+    max-width:420px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    z-index:2;
+    position:relative;
+}
+h1{color:#ff4d6d;font-size:22px;margin-bottom:5px;}
+p{font-size:16px;margin-top:0;}
+
+/* Buttons */
+button{
+    padding:14px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:8px;
+    width:40%;
+}
+#yesBtn{background:#ff4d6d;color:white;}
+#noBtn{background:#ddd;transition:0.3s;}
+
+/* No button pop */
+.pop{animation:popEffect 0.4s forwards;}
+@keyframes popEffect{
+    0%{transform:scale(1);}
+    60%{transform:scale(1.6);}
+    100%{transform:scale(0);opacity:0;}
+}
+
+/* Envelope */
+#envelope{
+    font-size:70px;
+    display:none;
+    cursor:pointer;
+    margin-top:15px;
+    animation:bounce 1.5s infinite;
+}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+/* Letter + Photo scrollable container */
+#letter-photo-container{
+    display:none;
+    margin-top:15px;
+    max-height:300px;
+    overflow-y:auto;
+    padding:10px;
+    background:#ffe6ea;
+    border-radius:12px;
+    text-align:left;
+}
+
+/* Letter */
+#letter{
+    margin-bottom:15px;
+}
+
+/* Photo */
+#photo-slot img{
+    width:100%;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* Fade-in animation */
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.95);}
+    to{opacity:1; transform:scale(1);}
+}
+#letter-photo-container.show{
+    animation:fadeIn 1s ease forwards;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating 2D GIFs outside card -->
+<img src="VALENTINE1.gif" class="gif-floating" style="top:120px; left:5%;">
+<img src="VALENTINE2.gif" class="gif-floating" style="top:120px; right:5%;">
+<img src="VALENTINE3.gif" class="gif-floating" style="top:120px; left:70%;">
+
+<div class="container">
+<h1>Will you be my Valentine again? 💖</h1>
+<p>Be my 2nd Valentine please? 🥺</p>
+
+<div>
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<div id="envelope">💌</div>
+
+<!-- Scrollable Letter + Photo -->
+<div id="letter-photo-container">
+    <div id="letter">
+        Happy 2nd Valentine's together! ❤️<br><br>
+        Thank you for being my happiness, my comfort, and my favorite person every day. It’s been almost a year since you said “yes” — HAHAHA! I still remember… parang kailan lang. Time really flies, babi! We’re almost 1 year together.<br><br>
+        Well, to my Asawa, Babi, Babe, Beh, Baby, Misis, and even my Kaaway — thank you for accepting my invitation again for the 2nd time. 💖<br><br>
+        I love you more than words can ever say. 💕
+    </div>
+
+    <!-- Photo -->
+    <div id="photo-slot">
+        <img src="VALENTINE4.jpg" alt="Us">
+    </div>
+</div>
+
+<audio id="music" src="VALENTINE.mp3"></audio>
+</div>
+
+<script>
+// Floating hearts
+for(let i=0;i<20;i++){
+    let heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="floating";
+    heart.style.left=Math.random()*100+"%";
+    heart.style.animationDuration=4+Math.random()*4+"s";
+    document.body.appendChild(heart);
+}
+// Floating roses
+for(let i=0;i<15;i++){
+    let rose=document.createElement("div");
+    rose.innerHTML="🌹";
+    rose.className="floating";
+    rose.style.left=Math.random()*100+"%";
+    rose.style.animationDuration=5+Math.random()*4+"s";
+    document.body.appendChild(rose);
+}
+
+// Button logic
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const envelope=document.getElementById("envelope");
+const letterPhotoContainer=document.getElementById("letter-photo-container");
+const music=document.getElementById("music");
+let noClickCount=0;
+
+function moveButton(){
+    const x=Math.random()*200-100;
+    const y=Math.random()*200-100;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+function popNo(){
+    noBtn.classList.add("pop");
+    setTimeout(()=>noBtn.style.display="none",400);
+}
+
+noBtn.addEventListener("click",()=>{
+    noClickCount++;
+    if(noClickCount<3) moveButton();
+    else popNo();
+});
+
+yesBtn.addEventListener("click",()=>{ envelope.style.display="block"; });
+envelope.addEventListener("click",()=>{
+    letterPhotoContainer.style.display="block"; // show scrollable container
+    letterPhotoContainer.classList.add("show"); // fade-in effect
+    music.play();
+});
+</script>
+</body>
+</html>
+
+
+<audio id="music" src="VALENTINE.mp3"></audio>
+</div>
+
+<script>
+// Floating hearts
+for(let i=0;i<20;i++){
+    let heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="floating";
+    heart.style.left=Math.random()*100+"%";
+    heart.style.animationDuration=4+Math.random()*4+"s";
+    document.body.appendChild(heart);
+}
+// Floating roses
+for(let i=0;i<15;i++){
+    let rose=document.createElement("div");
+    rose.innerHTML="🌹";
+    rose.className="floating";
+    rose.style.left=Math.random()*100+"%";
+    rose.style.animationDuration=5+Math.random()*4+"s";
+    document.body.appendChild(rose);
+}
+
+// Button logic
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const envelope=document.getElementById("envelope");
+const letter=document.getElementById("letter");
+const photo=document.getElementById("photo-slot");
+const music=document.getElementById("music");
+let noClickCount=0;
+
+function moveButton(){
+    const x=Math.random()*200-100;
+    const y=Math.random()*200-100;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+function popNo(){
+    noBtn.classList.add("pop");
+    setTimeout(()=>noBtn.style.display="none",400);
+}
+
+noBtn.addEventListener("click",()=>{
+    noClickCount++;
+    if(noClickCount<3) moveButton();
+    else popNo();
+});
+
+yesBtn.addEventListener("click",()=>{ envelope.style.display="block"; });
+envelope.addEventListener("click",()=>{
+    letter.style.display="block";
+    photo.style.display="block"; // show photo
+    music.play();
+});
+</script>
+</body>
+</html>
+
+
+
+
